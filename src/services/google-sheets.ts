@@ -201,7 +201,8 @@ export async function appendSummary(
   balances: ExchangeBalance[],
   alertExchanges: string[]
 ): Promise<void> {
-  if (!config.google.enabled) return;
+  // GOOGLE_SUMMARY_SHEET가 빈 글자면 Summary를 쓰지 않는다(2026-12-06 사용자: Summary 기록 그만 쓰기, 원래 스프레드시트 무게)
+  if (!config.google.enabled || !config.google.summarySheet.trim()) return;
   const sheets = getClient();
   const now = balances[0]?.timestamp ?? new Date().toISOString();
   const totalAll = balances.reduce((sum, b) => sum + b.totalUsd, 0);
